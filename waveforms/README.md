@@ -1,5 +1,14 @@
-# Waveforms
+# Simulation Waveforms
 
-This directory contains the existing AstraRV simulation waveform and verification screenshots, moved from `docs/waveforms` to the repository root so that design artifacts sit alongside `rtl`, `tb`, and other top-level project folders.
+This directory preserves the project's simulation waveform files and visual verification artifacts.
 
-Existing waveform files are preserved without modification.
+The waveform material is supplementary evidence for inspecting signal behavior during simulation. It should be read alongside the RTL and testbench; a waveform image by itself does not establish complete instruction coverage or prove that every corner case has been verified.
+
+## Related project resources
+
+- [Project overview and simulation instructions](../README.md)
+- [RTL source](../rtl/)
+- [Testbench source](../tb/)
+- [Physical-design documentation](../physical_design/README.md)
+
+Existing waveform files have been retained in this directory. This README documents the folder's purpose without changing or reinterpreting the original captures.
