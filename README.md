@@ -12,6 +12,30 @@ The repository contains the RTL, simulation testbench, waveform artifacts, and a
 
 > **Scope:** The currently documented implementation is an RV32I *instruction subset*, not a claim of complete compliance with every instruction and privileged feature in the RV32I architecture specification.
 
+## Project visuals
+
+The images below are selected directly from the physical-design evidence included in this repository.
+
+<p align="center">
+  <img src="physical_design/screenshots/01-synthesized-schematic.png" alt="Synthesized AstraRV schematic in Cadence Genus" width="760">
+  <br>
+  <em>Synthesized design view</em>
+</p>
+
+<p align="center">
+  <img src="physical_design/screenshots/09-standard-cell-placement.png" alt="AstraRV standard-cell placement in Innovus" width="760">
+  <br>
+  <em>Standard-cell placement</em>
+</p>
+
+<p align="center">
+  <img src="physical_design/screenshots/17-layout-after-filler-insertion.png" alt="AstraRV layout after filler-cell insertion" width="760">
+  <br>
+  <em>Layout view after filler-cell insertion</em>
+</p>
+
+[Browse all 18 physical-design screenshots](physical_design/screenshots/README.md).
+
 ## At a glance
 
 | Item | Current project record |
