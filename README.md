@@ -147,9 +147,11 @@ If ModelSim reports that the top-level module cannot be found, check the module 
 
 ## Verification record
 
-The project documentation reports module-level simulation and integrated CPU verification using ModelSim, with waveform inspection. The documented instruction count is 22.
+The integrated testbench is `tb/core/astrarv_single_cycle_cpu_tb.sv`. The current instruction-memory initialization in `rtl/core/astrarv_imem.sv` loads a fixed I-type program, and the testbench checks the resulting values in registers `x1` through `x9`. It prints `ALL TESTS PASSED` when its active register checks report no mismatches.
 
-This README summarizes the repository's stated verification record; it is not an independent rerun of the testbench. For reproducible verification, run the supplied simulation script in the intended simulator and inspect the transcript for the testbench's pass/fail result.
+The source also contains commented-out example programs for other instruction groups. Those examples should not be treated as active tests: the current testbench does not execute all 22 documented instructions in one run, and its memory-check task is not currently enabled in the active test sequence.
+
+This README describes the checks visible in the current source; it is not an independent simulator run. For reproducible verification, run the supplied script in ModelSim / QuestaSim and inspect the transcript. Additional automated tests are still needed for broader instruction and corner-case coverage.
 
 ## Waveforms
 
