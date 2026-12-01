@@ -132,15 +132,9 @@ At the ModelSim/QuestaSim transcript prompt:
 do modelsim.do
 ```
 
-The script compiles the SystemVerilog files under `rtl/core/` and `tb/core/`, launches `astr arv_single_cycle_cpu_tb` (without the space: `astr arv` is not part of the actual name; see the exact command below), adds the design hierarchy to the Wave window, and runs the testbench to completion.
+The script compiles the SystemVerilog files under `rtl/core/` and `tb/core/`, launches the testbench using `vsim work.astrarv_single_cycle_cpu_tb`, adds the simulation hierarchy to the Wave window, and runs the testbench to completion.
 
-The top-level testbench name used by the script is:
-
-```text
-astr arv_single_cycle_cpu_tb
-```
-
-If your simulator reports that the top-level module cannot be found, check the module declaration in the testbench and update the `vsim work.<testbench_module>` line in `modelsim.do` to match it exactly.
+If ModelSim reports that the top-level module cannot be found, check the module declaration in the testbench and update the `vsim work.<testbench_module>` line in `modelsim.do` to match it exactly.
 
 ## Verification record
 
