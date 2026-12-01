@@ -12,6 +12,7 @@ The flow was carried out using Cadence Genus for synthesis and Cadence Innovus f
 
 - [Physical design results](results.md) — tool setup, synthesis metrics, power, timing, CTS, routing and GDSII results.
 - [Evidence and interpretation notes](evidence.md) — how the reported values should be interpreted and which items remain unconfirmed.
+- [Screenshot index](screenshots/README.md) — captions and filenames for the 19 screenshots extracted from the report.
 
 ## Flow covered
 
