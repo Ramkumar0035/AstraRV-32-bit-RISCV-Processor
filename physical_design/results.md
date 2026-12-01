@@ -2,7 +2,7 @@
 
 ## 1. Design and tool information
 
-| Item | Evidence from supplied report |
+| Item | Reported configuration |
 |---|---|
 | Design | AstraRV 32-bit RV32I single-cycle CPU |
 | Module name in implementation reports | `riscvsingle` |
@@ -14,7 +14,7 @@
 | GDS format | GDSII / Stream |
 | GDS database units | 2,000 DBU |
 
-The report lists the tool versions as visible in its supplied evidence. The technology library name and the physical unit corresponding to the reported cell area are not identified in the legible report text.
+The technology library name and the physical unit corresponding to the reported cell area are not identified in the available records.
 
 ## 2. Synthesis results — Cadence Genus
 
@@ -27,7 +27,7 @@ The Genus area report identifies the design as `riscvsingle`.
 | Schematic terminals | 163 |
 | Schematic nets | 3,483 |
 
-The report does not show a separately populated net-area value. The cell-area value is therefore reproduced as displayed, without assigning an unsupported unit.
+The cell-area value is reproduced as displayed, without assigning an unsupported unit.
 
 ### Synthesis timing
 
@@ -38,7 +38,7 @@ The reported critical setup path starts at input `Instr[23]` and ends at `dp_pcr
 | Slack | 9 ps |
 | Data-path delay | approximately 8,645 ps |
 
-The report describes logic feeding the ALU and a carry chain along this path. This is the Genus synthesis timing view and should not be conflated with the later Innovus timing summaries.
+The reported path includes logic feeding the ALU and a carry chain. This is the Genus synthesis timing view and should not be conflated with later Innovus timing summaries.
 
 ## 3. Estimated power — Genus
 
@@ -49,11 +49,11 @@ The report describes logic feeding the ALU and a carry chain along this path. Th
 | Switching | 2.65710 × 10⁻⁴ W |
 | **Total estimated power** | **2.85254 × 10⁻³ W (2.85254 mW)** |
 
-The report's displayed category breakdown attributes 79.65% to register-related power and 20.35% to logic. These are estimated values and depend on the activity and analysis assumptions used for that Genus report.
+The displayed category breakdown attributes 79.65% to register-related power and 20.35% to logic. These are estimated values and depend on the activity and analysis assumptions used for that Genus report.
 
 ## 4. Power planning, I/O placement and standard-cell placement
 
-The Innovus evidence includes the following implementation views:
+The Innovus implementation views include:
 
 - Power-distribution rings and stripes.
 - Special-routing view.
@@ -74,11 +74,11 @@ The pre-CTS setup summary reports negative slack and setup-violating paths.
 | Reg-to-reg | −3.205 ns | −30.666 ns | 125 |
 | Default | −0.427 ns | Not clearly legible | 706 |
 
-The default-view TNS is not transcribed because the screenshot value is not sufficiently clear in the supplied report.
+The default-view TNS is not transcribed because the screenshot value is not sufficiently clear.
 
 ### Hold
 
-The report contains a separate pre-CTS hold analysis screenshot. Its legible summary indicates positive WNS and zero TNS / violating paths for the shown hold view. The report does not provide a sufficiently clear numerical WNS transcription in its written summary, so no exact value is asserted here.
+The pre-CTS hold analysis screenshot indicates positive WNS and zero TNS / violating paths for the shown hold view. An exact WNS value is not stated because it is not sufficiently clear.
 
 Setup and hold are separate timing checks and are reported independently.
 
@@ -98,7 +98,7 @@ The Innovus CTS log reports:
 
 ## 7. Post-CTS timing and optimization
 
-The supplied report contains multiple post-CTS timing summaries. They are retained separately because they represent different captured reports / stages.
+Multiple post-CTS timing summaries are retained separately because they represent different captured reports / stages.
 
 ### Optimization setup summary
 
@@ -123,7 +123,7 @@ The displayed combined summary reports zero TNS and zero violating paths for the
 
 ### Separate PreRoute setup report
 
-Another screenshot, explicitly labeled Design Stage: PreRoute, reports:
+A separate screenshot labeled Design Stage: PreRoute reports:
 
 | View | Setup WNS | Violating paths |
 |---|---:|---:|
@@ -131,7 +131,7 @@ Another screenshot, explicitly labeled Design Stage: PreRoute, reports:
 | Reg-to-reg | −0.461 ns | 125 |
 | Default | −3.200 ns | 675 |
 
-This report is not silently replaced by the positive values in the optimization summary. Its distinct stage / capture is preserved as shown in the supplied evidence.
+This report is not silently replaced by the positive values in the optimization summary. Its distinct stage / capture is preserved as shown.
 
 ### Post-CTS hold summary
 
@@ -146,7 +146,7 @@ The displayed summary reports zero TNS and zero violating paths.
 
 ## 8. Routing and final layout views
 
-The report includes Innovus screenshots showing:
+The Innovus screenshots show:
 
 - Special routing.
 - Signal routing after NanoRoute.
@@ -175,7 +175,7 @@ The terminal log confirms completion of the StreamOut operation.
 |---|---|
 | Synthesized design | `riscvsingle` |
 | Genus leaf-cell count | 3,372 |
-| Genus cell area | 33,979.512 (unit not specified in legible report) |
+| Genus cell area | 33,979.512 (unit not specified) |
 | Genus estimated total power | 2.85254 × 10⁻³ W |
 | Genus critical-path slack | 9 ps |
 | Pre-CTS setup WNS | −3.205 ns (all / reg-to-reg); −0.427 ns (default) |
@@ -187,12 +187,8 @@ The terminal log confirms completion of the StreamOut operation.
 
 ## 11. Engineering interpretation
 
-The supplied screenshots cover synthesis, power planning, I/O placement, standard-cell placement, CTS, timing analysis, routing, filler-cell insertion and GDSII StreamOut.
+The screenshots cover synthesis, power planning, I/O placement, standard-cell placement, CTS, timing analysis, routing, filler-cell insertion and GDSII StreamOut.
 
-The timing evidence is mixed across the captured stages. Pre-CTS and the separate PreRoute setup report show negative slack and setup violations. Other post-CTS optimization summaries show positive setup slack and zero violations for the views shown. Since these reports are not demonstrated to come from one identical final checkpoint with consistent constraints and parasitics, they should not be combined into a single claim of timing closure.
+The timing information is mixed across the captured stages. Pre-CTS and the separate PreRoute setup report show negative slack and setup violations. Other post-CTS optimization summaries show positive setup slack and zero violations for the views shown. Since these reports are not demonstrated to come from one identical final checkpoint with consistent constraints and parasitics, they should not be combined into a single claim of timing closure.
 
-The available evidence confirms GDSII StreamOut completion. It does not, by itself, confirm final sign-off timing closure, DRC/LVS pass status, antenna closure, IR-drop / EM sign-off, or tapeout readiness.
-
-## Source
-
-Transcribed from the user-supplied 12-page report: **DA 3 - RISC-V SINGLE-CYCLE CPU: SYNTHESIS & PHYSICAL DESIGN**. Values are included only where legible in the supplied report; unclear values are explicitly marked as such.
+The available records confirm GDSII StreamOut completion. They do not, by themselves, confirm final sign-off timing closure, DRC/LVS pass status, antenna closure, IR-drop / EM sign-off, or tapeout readiness.
