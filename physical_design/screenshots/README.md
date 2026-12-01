@@ -1,6 +1,27 @@
 # Physical Design Screenshots
 
+[← Back to physical-design overview](../README.md)
+
 This folder contains the 18 original PNG screenshots supplied for the AstraRV physical-design documentation. The images are kept in the user's preferred sequence and retain their original 1920 × 1080 resolution.
+
+## Quick visual preview
+
+<p align="center">
+  <img src="01-synthesized-schematic.png" alt="Synthesized AstraRV schematic" width="720">
+  <br><em>01 — Synthesized schematic</em>
+</p>
+
+<p align="center">
+  <img src="09-standard-cell-placement.png" alt="Standard-cell placement" width="720">
+  <br><em>09 — Standard-cell placement</em>
+</p>
+
+<p align="center">
+  <img src="17-layout-after-filler-insertion.png" alt="Layout after filler insertion" width="720">
+  <br><em>17 — Layout after filler-cell insertion</em>
+</p>
+
+## Complete screenshot index
 
 | File | Screenshot description |
 |---|---|
