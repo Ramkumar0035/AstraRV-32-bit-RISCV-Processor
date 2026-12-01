@@ -63,50 +63,35 @@ Instructions outside this documented subset should be treated as **not yet docum
 
 ## Architecture overview
 
-The single-cycle datapath brings together instruction fetch, decode, register read, execution, memory access, and write-back in one processor cycle.
+The following block diagram is based on the instantiated modules and connections in `rtl/core/astrarv_single_cycle_cpu.sv`.
 
-```text
-                    +------------------+
-                    |  Program Counter |
-                    +---------+--------+
-                              |
-                              v
-                    +------------------+
-                    | Instruction Mem. |
-                    +---------+--------+
-                              |
-                              v
-          +-------------------+-------------------+
-          |                   |                   |
-          v                   v                   v
- +----------------+  +------------------+  +----------------+
- | Instruction /  |  | Immediate        |  | Register File  |
- | Main Control   |  | Generator         |  |                |
- +--------+-------+  +------------------+  +-------+--------+
-          |                                          |
-          +----------------------+-------------------+
-                                 |
-                                 v
-                        +----------------+
-                        |      ALU       |
-                        +-------+--------+
-                                |
-                    +-----------+-----------+
-                    |                       |
-                    v                       v
-             +-------------+        +---------------+
-             | Data Memory |        | Write-back    |
-             +------+------+        | selection     |
-                    |               +-------+-------+
-                    +-----------------------+
-                                            |
-                                            v
-                                      Register File
-
-            Branch decision / next-PC selection feeds the PC.
+```mermaid
+flowchart TD
+    PC["astrarv_pc"] --> IMEM["astrarv_imem"]
+    IMEM --> DEC["astrarv_decoder"]
+    DEC --> CTRL["astrarv_control"]
+    DEC --> IMM["astrarv_imm_gen"]
+    DEC --> RF["astrarv_regfile"]
+    CTRL --> ALUCTRL["astrarv_alu_control"]
+    CTRL --> RF
+    CTRL --> DMEM["astrarv_dmem"]
+    CTRL --> BR["astrarv_branch_unit"]
+    IMM --> OPMUX["astrarv_operand_mux"]
+    RF --> OPMUX
+    RF --> ALU["astrarv_alu"]
+    OPMUX --> ALU
+    ALUCTRL --> ALU
+    ALU --> DMEM
+    ALU --> WBMUX["astrarv_writeback_mux"]
+    DMEM --> WBMUX
+    WBMUX --> RF
+    PC --> BR
+    IMM --> BR
+    ALU --> BR
+    BR --> PC
 ```
 
-This is a conceptual overview; consult the RTL for the exact signal-level implementation.
+The branch unit selects the next PC using the current PC, generated immediate, branch control, and ALU zero result. The ALU result is also used as the data-memory address. The write-back mux selects between the ALU result and memory read data before writing the register file.
 
 ## RTL building blocks
 
