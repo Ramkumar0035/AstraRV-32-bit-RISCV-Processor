@@ -1,242 +1,192 @@
-# AstraRV
-![SystemVerilog](https://img.shields.io/badge/Language-SystemVerilog-blue)![Architecture](https://img.shields.io/badge/Architecture-RV32I%20Single%20Cycle-green)![Verification](https://img.shields.io/badge/Verification-ModelSim-success)![Status](https://img.shields.io/badge/Project-v1.0-orange)
+# AstraRV — 32-bit RV32I Single-Cycle RISC-V Processor
 
-AstraRV is a **32-bit RV32I Single-Cycle RISC-V Processor** designed and implemented completely in **SystemVerilog** following an industrial RTL design methodology.
+![SystemVerilog](https://img.shields.io/badge/RTL-SystemVerilog-blue)
+![ISA](https://img.shields.io/badge/ISA-RV32I%20subset-green)
+![Architecture](https://img.shields.io/badge/Microarchitecture-Single--cycle-orange)
+![Simulation](https://img.shields.io/badge/Simulation-ModelSim-informational)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-The processor is developed module-by-module with independent verification before full CPU integration. Every RTL block is verified using dedicated SystemVerilog testbenches and ModelSim waveform analysis.
+AstraRV is a modular, 32-bit **single-cycle RISC-V processor** implemented in SystemVerilog. The project is organized around a bottom-up RTL workflow: individual datapath and control blocks are developed and simulated before integration into the processor.
 
----
+The repository contains the RTL, simulation testbench, waveform artifacts, and a separate record of the Cadence synthesis and physical-design work.
 
-# Features
+> **Scope:** The currently documented implementation is an RV32I *instruction subset*, not a claim of complete compliance with every instruction and privileged feature in the RV32I architecture specification.
 
-- 32-bit RV32I Single-Cycle Processor
-- Modular RTL Architecture
-- SystemVerilog RTL Implementation
-- Independent Module Verification
-- Complete CPU Integration
-- Complete Verification of All Implemented Instructions
-- ModelSim Waveform Validation
-- Intel FPGA Compatible RTL
+## At a glance
 
----
+| Item | Current project record |
+|---|---|
+| ISA / data width | 32-bit RISC-V, RV32I subset |
+| Microarchitecture | Single-cycle |
+| RTL | SystemVerilog |
+| Simulation | ModelSim |
+| FPGA compatibility | Intel FPGA-compatible RTL (as documented) |
+| Documented implemented instructions | 22 |
+| Physical-design flow | Cadence Genus and Innovus; 90 nm setup reported |
 
-# Processor Specifications
+## Implemented instruction subset
 
-| Item | Value |
-|------|-------|
-| ISA | RV32I |
-| Architecture | Single Cycle |
-| Data Width | 32-bit |
-| Instruction Width | 32-bit |
-| RTL Language | SystemVerilog |
-| Verification | ModelSim |
-| FPGA Target | Intel FPGA |
+The project README and verification summary document the following 22 instructions:
 
----
+| Group | Instructions |
+|---|---|
+| R-type | `ADD`, `SUB`, `AND`, `OR`, `XOR`, `SLL`, `SRL`, `SRA`, `SLT`, `SLTU` |
+| I-type ALU | `ADDI`, `ANDI`, `ORI`, `XORI`, `SLLI`, `SRLI`, `SRAI`, `SLTI`, `SLTIU` |
+| Memory | `LW`, `SW` |
+| Branch | `BEQ` |
 
-# Verified Instruction Support
+Instructions outside this documented subset should be treated as **not yet documented as implemented**. The roadmap below lists possible extensions.
 
-## R-Type
+## Architecture overview
 
-- ADD
-- SUB
-- AND
-- OR
-- XOR
-- SLL
-- SRL
-- SRA
-- SLT
-- SLTU
+The single-cycle datapath brings together instruction fetch, decode, register read, execution, memory access, and write-back in one processor cycle.
 
-## I-Type
+```text
+                    +------------------+
+                    |  Program Counter |
+                    +---------+--------+
+                              |
+                              v
+                    +------------------+
+                    | Instruction Mem. |
+                    +---------+--------+
+                              |
+                              v
+          +-------------------+-------------------+
+          |                   |                   |
+          v                   v                   v
+ +----------------+  +------------------+  +----------------+
+ | Instruction /  |  | Immediate        |  | Register File  |
+ | Main Control   |  | Generator         |  |                |
+ +--------+-------+  +------------------+  +-------+--------+
+          |                                          |
+          +----------------------+-------------------+
+                                 |
+                                 v
+                        +----------------+
+                        |      ALU       |
+                        +-------+--------+
+                                |
+                    +-----------+-----------+
+                    |                       |
+                    v                       v
+             +-------------+        +---------------+
+             | Data Memory |        | Write-back    |
+             +------+------+        | selection     |
+                    |               +-------+-------+
+                    +-----------------------+
+                                            |
+                                            v
+                                      Register File
 
-- ADDI
-- ANDI
-- ORI
-- XORI
-- SLLI
-- SRLI
-- SRAI
-- SLTI
-- SLTIU
-
-## Memory
-
-- LW
-- SW
-
-## Branch
-
-- BEQ
-
----
-
-# Processor Datapath
-
-```
-                Program Counter
-                       │
-                       ▼
-            Instruction Memory
-                       │
-                       ▼
-            Instruction Decoder
-              ┌────────┴────────┐
-              ▼                 ▼
-    Immediate Generator    Main Control Unit
-                                    │
-                               ALU Control
-                                    │
-        ┌───────────────────────────┘
-        ▼
-    Register File
-        │
-        ▼
-    Operand Multiplexer
-        │
-        ▼
-        ALU
-        │
-   ┌────┴─────┐
-   ▼          ▼
-Data Memory Writeback MUX
-        │
-        ▼
- Register File
+            Branch decision / next-PC selection feeds the PC.
 ```
 
----
+This is a conceptual overview; consult the RTL for the exact signal-level implementation.
 
-# RTL Modules
+## RTL building blocks
 
-- Program Counter
-- Instruction Memory
-- Instruction Decoder
-- Immediate Generator
-- Main Control Unit
-- ALU Control Unit
-- Register File
-- Operand Multiplexer
-- Arithmetic Logic Unit
-- Data Memory
-- Writeback Multiplexer
-- Branch Unit
-- Single-Cycle CPU Top Module
+The documented design is divided into these functional blocks:
 
----
+- Program counter and instruction memory
+- Instruction decoder and main control
+- Immediate generator
+- ALU control and arithmetic logic unit
+- Register file
+- Operand selection / multiplexing
+- Data memory and write-back selection
+- Branch decision logic
+- Single-cycle CPU top-level integration
 
-# Verification Summary
+RTL source files are under [`rtl/`](rtl/).
 
-Successfully Verified
+## Repository layout
 
-- Program Counter
-- Instruction Memory
-- Instruction Decoder
-- Immediate Generator
-- Main Control Unit
-- ALU Control Unit
-- Register File
-- Operand Multiplexer
-- Arithmetic Logic Unit
-- Data Memory
-- Writeback Multiplexer
-- Branch Unit
-- Complete CPU Integration
-
-Instruction Verification
-
-- R-Type Arithmetic Instructions
-- I-Type Arithmetic Instructions
-- Memory Instructions
-- Branch Instructions
-
-Total Verified Instructions
-
-**22**
-
----
-
-# Repository Structure
-
-```
-AstraRV/
-│
-├── rtl/
-├── tb/
-├── docs/
-├── images/
-├── README.md
-├── LICENSE
+```text
+AstraRV-32-bit-RISCV-Processor/
+├── rtl/                    # Synthesizable SystemVerilog design
+├── tb/                     # Simulation testbench
+├── waveforms/              # Simulation waveforms and visual artifacts
+├── physical_design/        # Synthesis / physical-design reports and screenshots
+│   ├── README.md
+│   ├── results.md
+│   └── screenshots/
+├── modelsim.do             # ModelSim compile, simulate and waveform setup
 ├── .gitignore
-└── modelsim.do
+├── LICENSE
+└── README.md
 ```
 
----
+## Simulation
 
-# Project Statistics
+### Requirements
 
-| Item | Value |
-|------|-------|
-| RTL Modules | 13 |
-| Testbenches | 1 |
-| Verified Instructions | 22 |
-| Verification Status | PASS |
-| Simulator | ModelSim |
-| Language | SystemVerilog |
+- ModelSim / QuestaSim with SystemVerilog support
+- Run the simulation from the repository root so the relative RTL and testbench paths resolve correctly
 
----
+### Run
 
-# Tools Used
+At the ModelSim/QuestaSim transcript prompt:
+
+```tcl
+do modelsim.do
+```
+
+The script compiles the SystemVerilog files under `rtl/core/` and `tb/core/`, launches `astr arv_single_cycle_cpu_tb` (without the space: `astr arv` is not part of the actual name; see the exact command below), adds the design hierarchy to the Wave window, and runs the testbench to completion.
+
+The top-level testbench name used by the script is:
+
+```text
+astr arv_single_cycle_cpu_tb
+```
+
+If your simulator reports that the top-level module cannot be found, check the module declaration in the testbench and update the `vsim work.<testbench_module>` line in `modelsim.do` to match it exactly.
+
+## Verification record
+
+The project documentation reports module-level simulation and integrated CPU verification using ModelSim, with waveform inspection. The documented instruction count is 22.
+
+This README summarizes the repository's stated verification record; it is not an independent rerun of the testbench. For reproducible verification, run the supplied simulation script in the intended simulator and inspect the transcript for the testbench's pass/fail result.
+
+## Synthesis and physical-design work
+
+A separate physical-design section records the reported Cadence Genus and Innovus flow:
+
+- [Physical-design overview](physical_design/README.md)
+- [Detailed reported results](physical_design/results.md)
+- [18-image screenshot index](physical_design/screenshots/README.md)
+
+Selected reported metrics include 3,372 synthesis leaf cells, a Genus-reported cell area of 33,979.512 (unit not specified), estimated total power of 2.85254 mW, and 624 CTS sinks. The records also document routing, filler insertion, and GDSII StreamOut completion.
+
+**Important qualification:** the captured timing reports span different stages and do not all show the same result. The repository therefore does not claim final timing sign-off, DRC/LVS closure, or tapeout readiness. See the detailed results page for the context and limitations of each metric.
+
+## Tools
 
 - SystemVerilog
 - ModelSim
-- Git
-- GitHub
-- Visual Studio Code
+- Cadence Genus
+- Cadence Innovus
+- Git and GitHub
 
----
+## Roadmap
 
-# Future Work
+Potential future extensions, subject to design and verification work:
 
-## AstraRV v2.0
+- Additional branch instructions: `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU`
+- Jump instructions: `JAL`, `JALR`
+- Upper-immediate instructions: `LUI`, `AUIPC`
+- Five-stage pipelining, including hazard detection and forwarding
+- AXI4 interface and instruction/data caches
+- A more advanced verification environment with assertions, functional coverage, and constrained-random testing
 
-- BNE
-- BLT
-- BGE
-- BLTU
-- BGEU
-- JAL
-- JALR
-- LUI
-- AUIPC
+These are roadmap items, not claims about the current implementation.
 
-## AstraRV v3.0
+## License
 
-- Five-Stage Pipeline
-- Hazard Detection Unit
-- Forwarding Unit
-- Pipeline Registers
+This project is distributed under the [MIT License](LICENSE).
 
-## AstraRV v4.0
+## Author
 
-- AXI4 Interface
-- Instruction Cache
-- Data Cache
-
-## AstraRV v5.0
-
-- UVM Verification Environment
-- Functional Coverage
-- Assertions
-- Constrained Random Verification
-
----
-
-# Author
-
-**Ram Kumar B**
-
-B.Tech Electronics and Communication Engineering
-
+**Ram Kumar B**  
+B.Tech, Electronics and Communication Engineering  
 VIT Chennai
