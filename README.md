@@ -104,8 +104,8 @@ RTL source files are under [`rtl/`](rtl/).
 
 ```text
 AstraRV-32-bit-RISCV-Processor/
-├── rtl/                    # Synthesizable SystemVerilog design
-├── tb/                     # Simulation testbench
+├── rtl/core/               # Synthesizable SystemVerilog design
+├── tb/core/                # Integrated simulation testbench
 ├── waveforms/              # Simulation waveforms and visual artifacts
 ├── physical_design/        # Synthesis / physical-design reports and screenshots
 │   ├── README.md
@@ -141,6 +141,10 @@ If ModelSim reports that the top-level module cannot be found, check the module 
 The project documentation reports module-level simulation and integrated CPU verification using ModelSim, with waveform inspection. The documented instruction count is 22.
 
 This README summarizes the repository's stated verification record; it is not an independent rerun of the testbench. For reproducible verification, run the supplied simulation script in the intended simulator and inspect the transcript for the testbench's pass/fail result.
+
+## Waveforms
+
+The [`waveforms/`](waveforms/) directory preserves simulation waveform and visual verification artifacts. See its [README](waveforms/README.md) for context. Waveforms are useful for debugging and signal inspection, but should be interpreted together with the testbench and its pass/fail output.
 
 ## Synthesis and physical-design work
 
