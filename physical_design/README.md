@@ -15,6 +15,24 @@ The flow was carried out using Cadence Genus for synthesis and Cadence Innovus f
 - [Physical design results](results.md) — tool setup, synthesis metrics, power, timing, CTS, routing and GDSII results.
 - [Screenshot index](screenshots/README.md) — captions and links for the 18 physical-design screenshots in the repository.
 
+## Selected implementation screenshots
+
+These selected captures give a quick visual tour of the reported implementation stages. Each image is also available in the [complete screenshot index](screenshots/README.md).
+
+| Synthesis area report | Estimated power report |
+|---|---|
+| ![Genus synthesis area report](screenshots/02-genus-synthesis-area-report.png) | ![Genus estimated power report](screenshots/05-genus-power-report.png) |
+
+| Clock-tree synthesis | Signal routing |
+|---|---|
+| ![Clock-tree synthesis report](screenshots/12-clock-tree-synthesis-report.png) | ![Signal routing after NanoRoute](screenshots/16-signal-routing-after-nanoroute.png) |
+
+<p align="center">
+  <img src="screenshots/17-layout-after-filler-insertion.png" alt="AstraRV layout after filler-cell insertion" width="760">
+  <br>
+  <em>Layout view after filler-cell insertion</em>
+</p>
+
 ## Flow covered
 
 1. RTL synthesis and technology mapping in Genus.
