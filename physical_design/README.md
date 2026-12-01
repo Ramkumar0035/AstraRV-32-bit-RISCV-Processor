@@ -1,5 +1,7 @@
 # AstraRV Physical Design
 
+[← Back to the project overview](../README.md)
+
 ## Overview
 
 This directory documents the synthesis and ASIC physical-implementation results for the AstraRV 32-bit RV32I single-cycle RISC-V CPU. The documented design/module name in the implementation reports is `riscvsingle`.
